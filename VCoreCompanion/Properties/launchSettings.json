@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "VCoreCompanion": {
+      "commandName": "Project",
+      "nativeDebugging": true
+    }
+  }
+}
