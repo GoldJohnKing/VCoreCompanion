@@ -18,7 +18,7 @@
 
 #include "json/include/json.hpp"
 
-VCoreService::VCoreService(std::string download_path, std::string file_extension)
+VCoreService::VCoreService(std::wstring download_path, std::wstring file_extension)
 {
 	m_download_path = std::move(download_path);
 	m_file_extension = std::move(file_extension);

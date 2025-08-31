@@ -97,7 +97,6 @@
     <ClInclude Include="pch.h" />
     <ClInclude Include="TCPSocket.h" />
     <ClInclude Include="UDPSocket.h" />
-    <ClInclude Include="Utils.h" />
     <ClInclude Include="VCoreService.h" />
     <ClInclude Include="WSAManager.h" />
   </ItemGroup>
@@ -113,7 +112,6 @@
     </ClCompile>
     <ClCompile Include="TCPSocket.cpp" />
     <ClCompile Include="UDPSocket.cpp" />
-    <ClCompile Include="Utils.cpp" />
     <ClCompile Include="VCoreService.cpp" />
     <ClCompile Include="WSAManager.cpp" />
   </ItemGroup>

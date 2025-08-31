@@ -5,8 +5,6 @@
 #include "FileMonitor.h"
 #include "VCoreService.h"
 
-#include "Utils.h"
-
 #include <filesystem>
 #include <windows.h>
 
@@ -63,7 +61,7 @@ void DLL_EXPORT Start(const wchar_t* path, bool autoRunEnabled, const wchar_t* a
 		}
 	}
 
-	g_vcoreService = std::make_unique<VCoreService>(WideCharToUTF8(path), WideCharToUTF8(fileExtensionFilter));
+	g_vcoreService = std::make_unique<VCoreService>(path, fileExtensionFilter);
 }
 
 void DLL_EXPORT Stop()

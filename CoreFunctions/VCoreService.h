@@ -12,7 +12,7 @@
 class VCoreService
 {
 public:
-    explicit VCoreService(std::string download_path, std::string file_extension);
+    explicit VCoreService(std::wstring download_path, std::wstring file_extension);
     ~VCoreService();
 
     void Restart();
@@ -33,8 +33,8 @@ private:
     void EnterPicTransferMode();
     void ReceiveMessages();
 
-    std::string m_download_path;
-    std::string m_file_extension;
+    std::wstring m_download_path;
+    std::wstring m_file_extension;
     std::unique_ptr<TCPSocket> m_tcp_socket = nullptr;
     std::unique_ptr<DownloadManager> m_download_manager = nullptr;
     std::thread m_main_thread;

@@ -14,16 +14,16 @@
 #include "HTTPDownloader.h"
 #include "Log.h"
 
-DownloadManager::DownloadManager(std::string download_path, const std::string& file_extension) :
+DownloadManager::DownloadManager(std::wstring download_path, const std::wstring& file_extension) :
     m_download_path(std::move(download_path))
 {
-    std::istringstream iss(file_extension);
-    std::string ext;
+    std::wstringstream iss(file_extension);
+    std::wstring ext;
 
     while (iss >> ext)
     {
         if (ext[0] != '.')
-            ext = "." + ext;
+            ext = L"." + ext;
 
         std::ranges::transform(ext, ext.begin(), ::tolower);
         m_file_extension.push_back(ext);
@@ -71,8 +71,9 @@ void DownloadManager::CreateTask(const std::string& url)
             return;
 		}
 
-        std::string file_extension = url.substr(pos);
-        std::ranges::transform(file_extension, file_extension.begin(), ::tolower);
+        std::string temp_file_extension = url.substr(pos);
+        std::wstring file_extension(temp_file_extension.begin(), temp_file_extension.end());
+    	std::ranges::transform(file_extension, file_extension.begin(), ::tolower);
         if (m_file_extension.end() == std::ranges::find(m_file_extension, file_extension))
         {
             LOG_INFO("[DownloadManager] File extension not match: ");

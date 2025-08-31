@@ -9,7 +9,7 @@
 class DownloadManager
 {
 public:
-    DownloadManager(std::string download_path, const std::string& file_extension);
+    DownloadManager(std::wstring download_path, const std::wstring& file_extension);
     ~DownloadManager();
 
     DownloadManager(const DownloadManager&) = delete;
@@ -31,8 +31,8 @@ private:
     bool m_is_busy = false;
     std::deque<std::string> m_download_tasks;
 
-    std::string m_download_path;
-	std::vector<std::string> m_file_extension;
+    std::wstring m_download_path;
+	std::vector<std::wstring> m_file_extension;
     std::filesystem::path m_unfinished_mark_path;
 
     const std::string TEMP_DIR_NAME = "VCoreUnfinishedTasks";
